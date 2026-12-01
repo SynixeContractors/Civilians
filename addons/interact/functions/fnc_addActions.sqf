@@ -49,6 +49,17 @@ private _civ = [QGVAR(civ), "Civilian", "\a3\ui_f\data\igui\cfg\simpletasks\type
     { GVAR(questioning) && {(_target getVariable [VAR_STATUS, ""]) != "panic"} }
 ] call _fnc_add;
 
+// Trading with vendors is left to an integration (such as Crate), which sets
+// synixe_civs_vendorTradeEnabled and handles the local synixe_civs_vendorTrade event
+["CAManBase", _root, QGVAR(trade), "Trade", "\a3\ui_f\data\igui\cfg\simpletasks\types\box_ca.paa",
+    { [QPVAR(vendorTrade), [_target, _player]] call CBA_fnc_localEvent },
+    {
+        missionNamespace getVariable [QPVAR(vendorTradeEnabled), false]
+        && {(_target getVariable [VAR_ROLE, ""]) == "Vendor"}
+        && {!((_target getVariable [VAR_STATUS, ""]) in ["panic", "leaving"])}
+    }
+] call _fnc_add;
+
 private _vehicleRoot = ["ACE_MainActions", QGVAR(vehicle)];
 private _vehicle = [QGVAR(vehicle), "Civilian driver", "\a3\ui_f\data\igui\cfg\simpletasks\types\car_ca.paa", {}, {
     IS_MANAGED(driver _target) && {alive driver _target}

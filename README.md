@@ -187,11 +187,13 @@ Global events, unless marked local (raised on the machine that owns the civilian
 | `synixe_civs_responseDispatched` | service, start, position, id |
 | `synixe_civs_responseArrived` | service, vehicle, position |
 | `synixe_civs_responseEnded` | service, vehicle |
+| `synixe_civs_vendorTrade` (local, the player's machine) | vendor, player |
 
 ## Extending
 
 - **Roles, nations, animation sets, activities, reactions, point types, building keywords, services**: config classes `CfgCivRoles`, `CfgCivNations`, `CfgCivAnims`, `CfgCivActivities`, `CfgCivReactions`, `CfgCivPointTypes`, `CfgCivBuildings`, `CfgCivServices`.
 - **Missions** can override `CfgCivMaps` and `CfgCivServices` in `description.ext`.
+- **Trading**: vendors get a **Trade** action once `synixe_civs_vendorTradeEnabled` is `true` on the player's machine. It raises `synixe_civs_vendorTrade` locally, for a shop (such as Crate) to open its own interface.
 - **Animations** are checked against `CfgMovesMaleSdr` when the game loads. Missing ones are skipped with a warning in the RPT.
 
 ## Development
