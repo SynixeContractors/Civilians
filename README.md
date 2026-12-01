@@ -29,6 +29,7 @@ Everything else is optional tuning. All settings live under **Synixe - Civilians
 - **Vehicles**:
   - Parked cars persist per spot for the whole mission.
   - Through-traffic drives past players. Some drivers park and get out; some residents take their car and leave.
+  - Drivers low on fuel stop at the nearest gas station, fill up and carry on (**Gas stations** setting).
   - Speed limits apply in this order: speed zones, then towns, then a global limit.
   - Taking a civilian car within sight of civilians is reported as theft.
 - **Players can**:

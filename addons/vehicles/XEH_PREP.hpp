@@ -4,6 +4,7 @@ PREP(driveTo);
 PREP(findClearPos);
 PREP(findRoadSpawn);
 PREP(isReachableByRoad);
+PREP(nearestFuelStation);
 PREP(nearestRoad);
 PREP(reachablePos);
 PREP(reachableRoads);
