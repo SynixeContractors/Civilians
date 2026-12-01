@@ -1,0 +1,9 @@
+PREP(addHeat);
+PREP(cellHeat);
+PREP(densityFactor);
+PREP(getCasualties);
+PREP(getHeat);
+PREP(getLevel);
+PREP(onEntityKilled);
+PREP(setHeat);
+PREP(update);

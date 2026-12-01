@@ -1,0 +1,12 @@
+PREP(activateInsurgent);
+PREP(activateInsurgents);
+PREP(flagProvider);
+PREP(hook);
+PREP(moduleProtest);
+PREP(protest);
+PREP(protestPass);
+PREP(react_report);
+PREP(reveal);
+PREP(startProtest);
+PREP(stopProtest);
+PREP(throw);

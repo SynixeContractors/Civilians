@@ -1,0 +1,12 @@
+name = "Synixe Civilians";
+picture = "logo_ca.paa";
+actionName = "GitHub";
+action = "https://github.com/SynixeContractors/Civilians";
+description = "Synixe Civilians provides an ambient, reactive civilian population for Synixe Contractors.";
+logo = "logo_ca.paa";
+logoOver = "logo_ca.paa";
+tooltip = "Synixe Civilians";
+tooltipOwned = "Synixe Civilians Owned";
+overview = "Synixe Civilians provides an ambient, reactive civilian population for Synixe Contractors.";
+author = "Synixe Contractors";
+overviewPicture = "logo_ca.paa";

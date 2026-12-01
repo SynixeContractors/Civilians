@@ -1,0 +1,10 @@
+PREP(dispatch);
+PREP(isBlocked);
+PREP(moduleIncident);
+PREP(onBuildingChanged);
+PREP(onEntityKilled);
+PREP(pass);
+PREP(request);
+PREP(resolveClass);
+PREP(respond);
+PREP(spawnResponse);

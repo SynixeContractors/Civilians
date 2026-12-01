@@ -1,0 +1,10 @@
+PREP(add);
+PREP(addExclusion);
+PREP(clear);
+PREP(densityAt);
+PREP(getAt);
+PREP(isExcluded);
+PREP(moduleArea);
+PREP(moduleExclusion);
+PREP(remove);
+PREP(toArea);

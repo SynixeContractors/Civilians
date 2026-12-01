@@ -1,0 +1,37 @@
+name = "Synixe Civilians"
+author = "Synixe Contractors"
+prefix = "synixe_civs"
+mainprefix = "s"
+
+[files]
+include = [
+    "README.md",
+]
+
+[hemtt.launch.default]
+workshop = [
+    "3499977893", # ADT
+    "synixe:@cba_a3",
+    "synixe:@ace",
+    "synixe:@zen",
+    "synixe:@synixe_factions",
+    "synixe:@aegis_atlas",
+    "synixe:@aegis_opposing_forces",
+    "synixe:@aegis",
+    "synixe:@generic_civilian_clothing",
+    "synixe:@low_visibility_attir",
+    "synixe:@toh_characters",
+    "synixe:@theseus_services",
+]
+dlc = [
+    "ws",
+    "rf",
+]
+
+[hemtt.launch.civs]
+extends = "default"
+mission = "civs.Stratis"
+
+[hemtt.launch.mapping]
+extends = "default"
+mission = "mapping.Stratis"

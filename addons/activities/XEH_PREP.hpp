@@ -1,0 +1,17 @@
+PREP(accompany);
+PREP(anchorArea);
+PREP(anchorPos);
+PREP(animsFor);
+PREP(beach);
+PREP(chat);
+PREP(curious);
+PREP(findPoint);
+PREP(fish);
+PREP(home);
+PREP(leave);
+PREP(randomNear);
+PREP(sit);
+PREP(visit);
+PREP(visitPace);
+PREP(wander);
+PREP(work);

@@ -1,0 +1,5 @@
+author = "Synixe Contractors";
+onLoadName = "Synixe Civilians test";
+respawn = "BASE";
+respawnDelay = 3;
+corpseManagerMode = 1;
