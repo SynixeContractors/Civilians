@@ -39,6 +39,16 @@ if ((_state get "fear") > 0.1 || {_state getOrDefault ["preferLeave", false]}) t
     } forEach _names;
 };
 
+// Weather and time of day: see weightRain and weightNight in CfgCivActivities
+private _rain = (rain * EGVAR(common,rainFactor)) min 1;
+private _night = sunOrMoon < 0.5;
+{
+    private _options = (GVAR(activities) getOrDefault [toLower _x, [{}, createHashMap]]) select 1;
+    private _factor = linearConversion [0, 1, _rain, 1, _options getOrDefault ["weightRain", 1], true];
+    if (_night) then { _factor = _factor * (_options getOrDefault ["weightNight", 1]) };
+    _weights set [_forEachIndex, (_weights select _forEachIndex) * _factor];
+} forEach _names;
+
 // Variety: discourage repeating the last activity
 private _last = _names find (_state get "lastActivity");
 if (_last != -1) then { _weights set [_last, (_weights select _last) * 0.35] };

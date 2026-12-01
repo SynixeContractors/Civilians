@@ -13,7 +13,10 @@
  * Arguments:
  * 0: Name <STRING>
  * 1: Function <CODE>
- * 2: Options, keys "status" (public status while active) (default: empty) <HASHMAP>
+ * 2: Options (default: empty) <HASHMAP>
+ *    "status"      - public status while active
+ *    "weightRain"  - multiplier on the activity's weight in full rain (default: 1)
+ *    "weightNight" - multiplier on the activity's weight at night (default: 1)
  *
  * Return Value:
  * None

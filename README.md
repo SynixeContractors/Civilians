@@ -18,6 +18,7 @@ Everything else is optional tuning. All settings live under **Synixe - Civilians
   - Each role has unit types (Synixe Factions `Citizen_*`, resolved for the nation and climate) and working hours.
   - Each also has a weighted list of activities.
 - **Activities**: home, wander, visit (cafe, shop, square, bench, church), chat, sit, work, beach (including swimming), fish, leave, accompany, curious, drive, ride, protest, respond.
+  - Weather and time of day change what they pick: in rain and at night more stay home, fewer wander, sit or chat, and the beach empties (`weightRain` / `weightNight` per activity in `CfgCivActivities`).
 - **Reactions** interrupt activities by priority: captive, surrender, panic, report (informants), shelter, get down, stop, sent away, avoid, wary.
 - **Fear** builds up from shots nearby, bullets passing (Suppressed), explosions, being hit and seeing someone die. Panic spreads to people nearby.
   - Frightened civilians hide indoors, drop flat, or flee and hide.
