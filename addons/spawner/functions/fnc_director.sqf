@@ -45,7 +45,7 @@ if (([[_origin, GVAR(spawnMax), GVAR(spawnMax), 0, false]] call _fnc_present) >=
 private _done = false;
 {
     _x params ["_id", "_type", "_area", "_roles", "_count"];
-    if (_type == "population" && {_roles isNotEqualTo []} && {_count > 0}) then {
+    if (_type == "population" && {_roles isNotEqualTo []} && _count > 0) then {
         _area params ["_center", "_a", "_b"];
         if ((_origin distance2D _center) < (GVAR(spawnMax) + (_a max _b))) then {
             private _present = ({ (_x select REC_AREA) == _id } count GVAR(registry)) + ({ (_x select 2) == _id } count values GVAR(pending));

@@ -16,7 +16,7 @@
     }] call CBA_fnc_addEventHandler;
     [QEVENT(heatLevelChanged), {
         params ["", "_old", "_new", "_pos"];
-        if (_new == 1 && {_old == 0} && {([_pos] call EFUNC(common,urbanLevel)) > 0}) then {
+        if (_new == 1 && _old == 0 && {([_pos] call EFUNC(common,urbanLevel)) > 0}) then {
             ["police", _pos] call FUNC(request);
         };
     }] call CBA_fnc_addEventHandler;

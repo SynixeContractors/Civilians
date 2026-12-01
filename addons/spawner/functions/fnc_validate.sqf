@@ -23,6 +23,6 @@ private _dist = [_pos, _players] call EFUNC(common,distanceToPlayers);
 if (_dist < ([GVAR(spawnMin), GVAR(spawnMin) * 0.35] select _indoor)) exitWith { false };
 
 private _posASL = AGLToASL _pos;
-if ((!_indoor || {_dist < 150}) && {[_posASL, _players, 1500] call EFUNC(common,isVisible)}) exitWith { false };
+if ((!_indoor || _dist < 150) && {[_posASL, _players, 1500] call EFUNC(common,isVisible)}) exitWith { false };
 
 (GVAR(filters) findIf { !([_slot] call _x) }) == -1

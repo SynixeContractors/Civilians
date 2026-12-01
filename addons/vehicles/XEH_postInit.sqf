@@ -38,7 +38,7 @@
         if (GVAR(traffic)) then { [FUNC(trafficPass), 4] call CBA_fnc_addPerFrameHandler };
     };
 
-    if (hasInterface && {GVAR(theft)}) then {
+    if (hasInterface && GVAR(theft)) then {
         ["unit", {
             params ["_new", "_old"];
             if (!isNull _old) then { _old removeEventHandler ["GetInMan", _old getVariable [QGVAR(getInEH), -1]] };

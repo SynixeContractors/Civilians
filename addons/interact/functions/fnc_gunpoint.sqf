@@ -27,7 +27,7 @@ if (_reaction == "captive") exitWith {};
 
 private _vehicle = objectParent _civ;
 if (!isNull _vehicle) exitWith {
-    if (driver _vehicle == _civ && {_reaction != "stop"}) then { [_civ, "stop", [-1]] call EFUNC(brain,react) };
+    if (driver _vehicle == _civ && _reaction != "stop") then { [_civ, "stop", [-1]] call EFUNC(brain,react) };
     // Held at gunpoint long enough: everyone out, hands up
     if (_duration > 4) then { [_civ, "surrender", [_player]] call EFUNC(brain,react) };
 };

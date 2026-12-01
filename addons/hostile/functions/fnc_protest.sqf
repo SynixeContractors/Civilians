@@ -61,7 +61,7 @@ switch (_mode) do {
         private _cfg = configFile >> "CfgCivActivities" >> "protest";
 
         // Throw something at a player in reach
-        if (GVAR(protestThrowing) && {_intensity >= 2} && {random 1 < 0.12 * _intensity}) then {
+        if (GVAR(protestThrowing) && _intensity >= 2 && {random 1 < 0.12 * _intensity}) then {
             private _targets = (_unit nearEntities ["CAManBase", 35]) select { isPlayer _x && {alive _x} };
             if (_targets isNotEqualTo []) exitWith { [_unit, selectRandom _targets, selectRandom getArray (_cfg >> "throwables")] call FUNC(throw) };
         };

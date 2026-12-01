@@ -47,7 +47,7 @@ private _scale = ctrlMapScale _map;
 } forEach EGVAR(hostile,protests);
 
 // Points, only when zoomed in
-if (GVAR(points) && {_scale < 0.15}) then {
+if (GVAR(points) && _scale < 0.15) then {
     private _center = _map ctrlMapScreenToWorld [0.5, 0.5];
     private _radius = 2000 * _scale / 0.15;
     {

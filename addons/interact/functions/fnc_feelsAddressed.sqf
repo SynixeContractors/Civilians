@@ -25,5 +25,5 @@ if (acos ((vectorDir _player) vectorCos [_toCiv select 0, _toCiv select 1, 0]) >
 
 // And they have to be able to see the player
 private _eye = eyePos _civ;
-if (acos ((eyeDirection _civ) vectorCos ((eyePos _player) vectorDiff _eye)) > 80 && {_distance > 6}) exitWith { false };
+if (acos ((eyeDirection _civ) vectorCos ((eyePos _player) vectorDiff _eye)) > 80 && _distance > 6) exitWith { false };
 ([vehicle _civ, "VIEW", vehicle _player] checkVisibility [_eye, eyePos _player]) > 0.3

@@ -23,7 +23,7 @@ if (isNull _start) exitWith { [] };
 
 private _candidates = ([_start] call FUNC(reachableRoads)) select {
     private _d = (getPos _x) distance2D _from;
-    _d >= _minDist && {_d <= _maxDist}
+    _d >= _minDist && _d <= _maxDist
 };
 if (_candidates isEqualTo []) exitWith { [] };
 

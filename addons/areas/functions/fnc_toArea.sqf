@@ -46,7 +46,7 @@ switch (true) do {
     default {
         _input params [["_center", [], [[], objNull]], ["_a", 0, [0]], ["_b", -1, [0]], ["_angle", 0, [0]], ["_rect", false, [false]]];
         if (_center isEqualType objNull) then { _center = getPosATL _center };
-        if (count _center < 2 || {_a <= 0}) exitWith { [] };
+        if (count _center < 2 || _a <= 0) exitWith { [] };
         if (_b < 0) then { _b = _a };
         [_center, _a, _b, _angle, _rect]
     };

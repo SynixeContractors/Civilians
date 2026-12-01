@@ -26,7 +26,7 @@ if (_density > 0) then {
     private _urban = _cell get "urban";
     private _fnc_roleOk = {
         private _u = _this get "urban";
-        _u < 0 || {(_u == 0 && {_urban == 0}) || {_u > 0 && {_urban >= _u}}}
+        _u < 0 || {(_u == 0 && _urban == 0) || {_u > 0 && _urban >= _u}}
     };
 
     // Residents

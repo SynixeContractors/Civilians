@@ -46,7 +46,7 @@ switch (_mode) do {
     };
     case "tick": {
         private _phase = _data get "phase";
-        if (_phase == "go" || {_phase == "shuffle"}) exitWith {
+        if (_phase == "go" || _phase == "shuffle") exitWith {
             if ([_state, 2.5, 400] call EFUNC(brain,arrived)) then {
                 doStop _unit;
                 _unit forceWalk false;

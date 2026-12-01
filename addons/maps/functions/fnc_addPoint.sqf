@@ -52,7 +52,7 @@ if (_isArea) then {
 };
 
 if (_capacity < 0) then {
-    _capacity = if (_isArea && {_areaPerCiv > 0}) then {
+    _capacity = if (_isArea && _areaPerCiv > 0) then {
         _area params ["_a", "_b", "", "_rect"];
         private _size = [pi * _a * _b, 4 * _a * _b] select _rect;
         1 max floor (_size / _areaPerCiv)

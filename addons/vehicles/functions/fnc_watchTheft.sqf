@@ -18,7 +18,7 @@ params ["_vehicle", "_thief"];
 [{
     params ["_args", "_handle"];
     _args params ["_vehicle", "_thief", "_end"];
-    if (isNull _vehicle || {CBA_missionTime > _end} || {_vehicle getVariable [QPVAR(stolen), false]}) exitWith {
+    if (isNull _vehicle || CBA_missionTime > _end || {_vehicle getVariable [QPVAR(stolen), false]}) exitWith {
         [_handle] call CBA_fnc_removePerFrameHandler;
     };
     private _eye = (getPosASL _vehicle) vectorAdd [0, 0, 1];

@@ -29,7 +29,7 @@ _vehicle limitSpeed -1;
 [{
     params ["_args", "_handle"];
     _args params ["_vehicle", "_end"];
-    if (isNull _vehicle || {!alive _vehicle} || {CBA_missionTime > _end} || {!isTouchingGround _vehicle}) exitWith {
+    if (isNull _vehicle || {!alive _vehicle} || CBA_missionTime > _end || {!isTouchingGround _vehicle}) exitWith {
         [_handle] call CBA_fnc_removePerFrameHandler;
     };
     private _velocity = velocityModelSpace _vehicle;

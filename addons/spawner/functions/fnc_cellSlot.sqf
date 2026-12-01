@@ -19,7 +19,7 @@ private _cell = [_key] call EFUNC(maps,getCell);
 private _urban = _cell get "urban";
 private _fnc_roleOk = {
     private _u = _this get "urban";
-    _u < 0 || {(_u == 0 && {_urban == 0}) || {_u > 0 && {_urban >= _u}}}
+    _u < 0 || {(_u == 0 && _urban == 0) || {_u > 0 && _urban >= _u}}
 };
 
 private _options = [];

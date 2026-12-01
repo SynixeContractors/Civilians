@@ -17,7 +17,7 @@ private _best = -1;
 private _bestCount = 1e10;
 {
     _y params ["_fps", "_count", "_time"];
-    if (_x != 2 && {GVAR(useHeadless)} && {CBA_missionTime - _time < 30} && {_fps >= GVAR(minFps)} && {_count < _bestCount}) then {
+    if (_x != 2 && GVAR(useHeadless) && {CBA_missionTime - _time < 30} && _fps >= GVAR(minFps) && _count < _bestCount) then {
         _best = _x;
         _bestCount = _count;
     };

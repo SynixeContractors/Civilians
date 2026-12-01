@@ -10,6 +10,7 @@ mkdir -p "$out"
 for svg in "$root"/tools/icons/*.svg; do
     name="$(basename "$svg" .svg)"
     rsvg-convert -w 64 -h 64 "$svg" -o "$tmp/$name.png"
+    rm -f "$out/icon_${name}_ca.paa"
     hemtt utils paa convert "$tmp/$name.png" "$out/icon_${name}_ca.paa"
     echo "icon_${name}_ca.paa"
 done

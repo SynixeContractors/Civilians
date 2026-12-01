@@ -16,7 +16,7 @@
 
 params ["_unit", "_gesture"];
 
-if (!GVAR(gesturesEnabled) || {_gesture == ""} || {!isNull objectParent _unit}) exitWith {};
+if (!GVAR(gesturesEnabled) || _gesture == "" || {!isNull objectParent _unit}) exitWith {};
 _gesture = toLower _gesture;
 
 private _command = switch (true) do {

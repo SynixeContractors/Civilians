@@ -27,7 +27,7 @@
 #define IS_MANAGED(unit) (unit getVariable [VAR_MANAGED, false])
 
 // Machines that may own and simulate civilians
-#define IS_CIV_HOST (isServer || {CBA_isHeadlessClient})
+#define IS_CIV_HOST (isServer || CBA_isHeadlessClient)
 
 // Spatial grid shared by every component
 #define GRID_SIZE 200

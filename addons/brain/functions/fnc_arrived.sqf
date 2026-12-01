@@ -21,5 +21,5 @@ private _target = _state getOrDefault ["moveTarget", getPosATL _unit];
 private _elapsed = CBA_missionTime - (_state getOrDefault ["moveStart", 0]);
 
 (_unit distance2D _target) < _distance
-|| {_elapsed > _timeout}
+|| _elapsed > _timeout
 || {_elapsed > 4 && {unitReady _unit} && {speed _unit < 0.5}}

@@ -22,7 +22,7 @@ _start = (_start + _offset + 24) % 24;
 _end = (_end + _offset + 24) % 24;
 
 if (_start <= _end) then {
-    _time >= _start && {_time < _end}
+    _time >= _start && _time < _end
 } else {
-    _time >= _start || {_time < _end}
+    _time >= _start || _time < _end
 }

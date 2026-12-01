@@ -33,7 +33,7 @@ for "_dx" from -_spread to _spread do {
         private _cell = GVAR(cells) getOrDefault [_key, [0, 0, 0, 0], true];
         _cell set [0, _heat];
         _cell set [1, CBA_missionTime];
-        if (_dx == 0 && {_dy == 0} && {_casualties > 0}) then {
+        if (_dx == 0 && _dy == 0 && _casualties > 0) then {
             _cell set [2, ([_pos] call FUNC(getCasualties)) + _casualties];
             _cell set [3, CBA_missionTime];
         };

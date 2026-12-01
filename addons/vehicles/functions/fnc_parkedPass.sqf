@@ -18,8 +18,8 @@ if (_players isEqualTo []) exitWith {};
 private _distance = GVAR(parkedDistance);
 
 // Make sure cells near players have their road side parking detected
-private _detect = !("park" in EGVAR(maps,curatedTypes)) || {EGVAR(maps,autoDetect) == 2};
-if (_detect && {EGVAR(maps,autoDetect) > 0}) then {
+private _detect = !("park" in EGVAR(maps,curatedTypes)) || EGVAR(maps,autoDetect) == 2;
+if (_detect && EGVAR(maps,autoDetect) > 0) then {
     {
         private _key = CELL_KEY(getPosATL _x);
         for "_dx" from -2 to 2 do {
@@ -73,10 +73,10 @@ _candidates = _candidates arrayIntersect _candidates;
         GVAR(spots) set [_id, _entry];
     };
     _entry params ["_state", "_class", "_vehicle", "_until"];
-    if (_state == "away" && {CBA_missionTime > _until}) then { _state = "car"; _entry set [0, "car"] };
-    if (_state == "reserved" && {CBA_missionTime > _until}) then { _state = "empty"; _entry set [0, "empty"] };
+    if (_state == "away" && CBA_missionTime > _until) then { _state = "car"; _entry set [0, "car"] };
+    if (_state == "reserved" && CBA_missionTime > _until) then { _state = "empty"; _entry set [0, "empty"] };
 
-    if (_state == "car" && {isNull _vehicle} && {_class != ""} && {_count < GVAR(maxParked)}) then {
+    if (_state == "car" && {isNull _vehicle} && _class != "" && _count < GVAR(maxParked)) then {
         private _point = [_id] call EFUNC(maps,getPoint);
         private _pos = _point select 1;
         private _dir = _point select 2;

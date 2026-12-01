@@ -2,7 +2,7 @@ class zen_context_menu_actions {
     class GVAR(civ) {
         displayName = "Civilian";
         icon = "\a3\ui_f\data\igui\cfg\simpletasks\types\talk_ca.paa";
-        condition = QUOTE(_this call FUNC(contextCondition));
+        condition = QUOTE(call FUNC(contextCondition));
         priority = 5;
 
         class Stop {

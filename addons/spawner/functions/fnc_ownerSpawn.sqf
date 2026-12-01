@@ -20,7 +20,7 @@ if (isNull _unit) exitWith {};
 private _state = [_unit, _roleName, _anchor, _flags, _home] call EFUNC(brain,adopt);
 if (_activity != "") then { _state set ["forcedActivity", _activity] };
 // Spawned inside: start at home rather than walking off immediately
-if (!isNull _home && {_activity == ""}) then { _state set ["forcedActivity", "home"] };
+if (!isNull _home && _activity == "") then { _state set ["forcedActivity", "home"] };
 
 private _units = [_unit];
 if (_companion) then {

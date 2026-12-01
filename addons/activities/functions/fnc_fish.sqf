@@ -23,7 +23,7 @@ switch (_mode) do {
     case "start": {
         private _id = "";
         (_state get "anchor") params ["_type", "_anchor"];
-        if (_type == "point" && {_anchor isEqualType ""} && {(([_anchor] call EFUNC(maps,getPoint)) param [0, ""]) == "fish"}) then {
+        if (_type == "point" && _anchor isEqualType "" && {(([_anchor] call EFUNC(maps,getPoint)) param [0, ""]) == "fish"}) then {
             if ([_anchor] call EFUNC(maps,claim)) then {
                 _id = _anchor;
                 ((_state get "actData") getOrDefault ["claims", [], true]) pushBack _id;

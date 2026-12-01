@@ -18,7 +18,7 @@ private _weapon = currentWeapon _player;
 if (
     !alive _player
     || {!isNull objectParent _player}
-    || {_weapon == ""}
+    || _weapon == ""
     || {weaponLowered _player}
     || {_weapon == binocular _player}
 ) exitWith { GVAR(aimTarget) = objNull };
@@ -45,7 +45,7 @@ if (CBA_missionTime - GVAR(aimSince) < 0.6) exitWith {};
     private _civ = _x;
     private _distance = _player distance _civ;
     private _facing = acos ((eyeDirection _civ) vectorCos ((eyePos _player) vectorDiff (eyePos _civ)));
-    if (_distance < 8 || {_facing < 75}) then {
+    if (_distance < 8 || _facing < 75) then {
         [QGVAR(gunpoint), [_civ, _player, CBA_missionTime - GVAR(aimSince)], _civ] call CBA_fnc_targetEvent;
     };
 } forEach _civs;

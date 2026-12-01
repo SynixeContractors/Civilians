@@ -25,7 +25,7 @@ if (isNull _instigator) then { _instigator = _killer };
 if (IS_MANAGED(_unit)) then {
     [_pos, GVAR(heatCivKilled), 1, 1] call FUNC(addHeat);
     private _side = str side group _instigator;
-    if (!isNull _instigator && {_instigator != _unit}) then {
+    if (!isNull _instigator && _instigator != _unit) then {
         GVAR(sideKills) set [_side, (GVAR(sideKills) getOrDefault [_side, 0]) + 1];
     };
     [QEVENT(civKilled), [_unit, _killer, _instigator, _pos]] call CBA_fnc_globalEvent;
