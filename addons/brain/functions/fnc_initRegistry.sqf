@@ -26,7 +26,9 @@ GVAR(registryLoaded) = true;
         private _fnc = missionNamespace getVariable [getText (_x >> "function"), {}];
         [_name, _fnc, createHashMapFromArray [
             ["status", getText (_x >> "status")],
-            ["indoor", getNumber (_x >> "indoor") > 0]
+            ["indoor", getNumber (_x >> "indoor") > 0],
+            ["weightRain", [1, getNumber (_x >> "weightRain")] select isNumber (_x >> "weightRain")],
+            ["weightNight", [1, getNumber (_x >> "weightNight")] select isNumber (_x >> "weightNight")]
         ]] call FUNC(registerActivity);
     };
 } forEach ("true" configClasses (configFile >> "CfgCivActivities"));
