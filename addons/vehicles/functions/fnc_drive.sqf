@@ -112,6 +112,23 @@ switch (_mode) do {
                     -1
                 };
 
+                // Low on fuel: stop at the nearest gas station, once per trip
+                if (
+                    GVAR(refuel)
+                    && {fuel _vehicle < GVAR(refuelBelow)}
+                    && {!(_data getOrDefault ["refuelled", false])}
+                    && {CBA_missionTime >= (_vehicle getVariable [QEGVAR(brain,fleeing), 0])}
+                ) exitWith {
+                    private _station = [_vehicle] call FUNC(nearestFuelStation);
+                    _data set ["refuelled", true];
+                    if (_station isEqualTo []) exitWith { 3 };
+                    _data set ["fuelDest", _station];
+                    _data set ["resumeDest", _state get "driveDest"];
+                    _data set ["phase", "toFuel"];
+                    _data set ["fuelStart", CBA_missionTime];
+                    [_unit, _station] call FUNC(driveTo);
+                    3
+                };
                 // Watchdog: no progress for 30 seconds means re-route, three times in a row gives up
                 if (CBA_missionTime - (_data getOrDefault ["goTime", 0]) > 30) then {
                     if ((getPosATL _vehicle) distance2D (_data getOrDefault ["goPos", [0, 0, 0]]) < 20) then {
@@ -175,6 +192,36 @@ switch (_mode) do {
                     -1
                 };
                 2
+            };
+            case "toFuel": {
+                if (isNull _vehicle || {!alive _vehicle} || {!canMove _vehicle}) exitWith { -1 };
+                private _station = _data get "fuelDest";
+                // Blocked, or panicking: forget the gas station and carry on
+                if (
+                    CBA_missionTime - (_data get "fuelStart") > 180
+                    || {CBA_missionTime < (_vehicle getVariable [QEGVAR(brain,fleeing), 0])}
+                ) exitWith {
+                    _state set ["driveDest", _data get "resumeDest"];
+                    call _fnc_go;
+                    3
+                };
+                if ((_vehicle distance2D _station) < 12 && {speed _vehicle < 5}) exitWith {
+                    doStop _unit;
+                    _vehicle engineOn false;
+                    _data set ["phase", "fuelling"];
+                    _data set ["fuelEnd", CBA_missionTime + 20 + random 20];
+                    3
+                };
+                if ((_vehicle distance2D _station) < 60) then { _unit doMove _station };
+                3
+            };
+            case "fuelling": {
+                if (isNull _vehicle || {!alive _vehicle}) exitWith { -1 };
+                if (CBA_missionTime < (_data get "fuelEnd")) exitWith { 3 };
+                _vehicle setFuel (0.8 + random 0.2);
+                _state set ["driveDest", _data get "resumeDest"];
+                call _fnc_go;
+                3
             };
             default { -1 };
         };

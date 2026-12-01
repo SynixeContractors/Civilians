@@ -13,4 +13,7 @@ private _category = [SETTINGS_CATEGORY, "7. Vehicles"];
 [QGVAR(trafficTracks), "CHECKBOX", ["Traffic on dirt tracks", ""], _category, false, true] call CBA_fnc_addSetting;
 [QGVAR(globalSpeedLimit), "SLIDER", ["Speed limit (km/h)", "Outside towns, unless a speed limit zone applies."], _category, [10, 200, 70, 0], true] call CBA_fnc_addSetting;
 [QGVAR(townSpeedLimit), "SLIDER", ["Town speed limit (km/h)", ""], _category, [5, 150, 35, 0], true] call CBA_fnc_addSetting;
+[QGVAR(refuel), "CHECKBOX", ["Gas stations", "Drivers low on fuel stop at the nearest gas station and fill up."], _category, true, true] call CBA_fnc_addSetting;
+[QGVAR(refuelBelow), "SLIDER", ["Refuel below", "Drivers look for a gas station when their fuel is below this."], _category, [0.05, 0.5, 0.2, 2], true] call CBA_fnc_addSetting;
+[QGVAR(refuelRange), "SLIDER", ["Gas station range", "How far drivers go out of their way for a gas station."], _category, [500, 5000, 2000, 0], true] call CBA_fnc_addSetting;
 [QGVAR(theft), "CHECKBOX", ["Vehicle theft", "Civilians notice players taking civilian vehicles (raises synixe_civs_vehicleStolen)."], _category, true, true, {}, true] call CBA_fnc_addSetting;
