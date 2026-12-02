@@ -28,6 +28,15 @@ dlc = [
     "rf",
 ]
 
+# Used by `hemtt test`, only what the tests need so Arma starts quickly
+[hemtt.launch.test]
+workshop = [
+    "synixe:@cba_a3",
+    "synixe:@ace",
+    "synixe:@zen",
+    "synixe:@synixe_factions",
+]
+
 [hemtt.launch.civs]
 extends = "default"
 mission = "civs.Stratis"
